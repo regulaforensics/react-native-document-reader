@@ -7,8 +7,8 @@
     "ios": "react-native run-ios --no-packager"
   },
   "dependencies": {
-    "@regulaforensics/react-native-document-reader-api": "9.11.1002-nightly",
-    "@regulaforensics/react-native-document-reader-core-fullauthrfid": "9.11.4127-nightly",
+    "@regulaforensics/react-native-document-reader-api": "9.12.1005-nightly",
+    "@regulaforensics/react-native-document-reader-core-fullauthrfid": "9.12.4128-nightly",
     "react": "19.3.1",
     "react-native": "0.88.1",
     "react-native-fs": "2.20.0",
