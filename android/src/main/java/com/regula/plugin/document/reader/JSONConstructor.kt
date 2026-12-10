@@ -561,8 +561,7 @@ fun generateOcclusionCheckParams(input: OcclusionCheckParams?) = input?.let {
 }
 
 @SuppressLint("DiscouragedApi")
-fun typefaceFromJSON(it: JSONObject?): Pair<Typeface?, Int?> {
-    if (it == null) return Pair(null, null)
+fun typefaceFromJSON(it: JSONObject): Pair<Typeface?, Int?> {
     val name = it.getString("name")
     val font = try {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
