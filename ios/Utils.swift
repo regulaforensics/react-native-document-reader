@@ -74,6 +74,16 @@ func privateInit<T, Fn>(
 
 // MARK: - Converting
 
+// Native bitmasks (NS_OPTIONS) are lists of enum values in the wrappers, each value being one bit of the mask.
+extension OptionSet where RawValue: FixedWidthInteger {
+    static func decode(_ it: Any?) -> Self {
+        return Self(rawValue: (it as! [Int]).reduce(0) { $0 | RawValue($1) })
+    }
+    func encode() -> [Int] {
+        return (0..<RawValue.bitWidth).map { RawValue(1) << $0 }.filter { rawValue & $0 != 0 }.map { Int($0) }
+    }
+}
+
 extension Data {
     static func decode(_ it: Any?) -> Self? {
         guard var it = it as? String else { return nil }

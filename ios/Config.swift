@@ -671,6 +671,7 @@ public extension RFIDScenario {
             case("readUser"): self.readUser = v as? NSNumber
             case("signManagementAction"): self.signManagementAction = ESignManagementAction(rawValue: v as! Int)!
             case("readingBuffer"): self.readingBuffer = RFIDReadingBufferSize(rawValue: v as! Int)!
+            case("nfcPollingOptions"): self.nfcPollingOptions = NFCTagReaderSession.PollingOption.decode(v)
             case("onlineTAToSignDataType"): self.onlineTAToSignDataType = v as! Int32
             case("profilerType"): self.profilerType = RFIDSdkProfilerType(rawValue: v as! UInt32)
             case("authProcType"): self.authProcType = RFIDAuthenticationProcedureType(rawValue: v as! Int)!
@@ -742,6 +743,7 @@ public extension RFIDScenario {
             "readUser": self.readUser,
             "signManagementAction": self.signManagementAction.rawValue,
             "readingBuffer": self.readingBuffer.rawValue,
+            "nfcPollingOptions": self.nfcPollingOptions.encode(),
             "onlineTAToSignDataType": self.onlineTAToSignDataType,
             "profilerType": self.profilerType.rawValue,
             "authProcType": self.authProcType.rawValue,

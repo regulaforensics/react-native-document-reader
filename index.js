@@ -1095,6 +1095,8 @@ export class ScannerConfig {
         result.extPortrait = jsonObject["extPortrait"]
         result.onlineProcessingConfig = OnlineProcessingConfig.fromJson(jsonObject["onlineProcessingConfig"])
         result.cameraId = jsonObject["cameraId"]
+        result.cameraRotationAngle = jsonObject["cameraRotationAngle"]
+        result.usbCameraMirrorPreview = jsonObject["usbCameraMirrorPreview"]
 
         return result
     }
@@ -2042,6 +2044,10 @@ export class RFIDScenario {
         result.baseSMProcedure = jsonObject["baseSMProcedure"]
         result.pacePasswordType = jsonObject["pacePasswordType"]
         result.terminalType = jsonObject["terminalType"]
+        result.nfcPollingOptions = []
+        if (jsonObject["nfcPollingOptions"] != null)
+            for (const i in jsonObject["nfcPollingOptions"])
+                result.nfcPollingOptions.push(jsonObject["nfcPollingOptions"][i])
         result.password = jsonObject["password"]
         result.pkdPA = jsonObject["pkdPA"]
         result.pkdEAC = jsonObject["pkdEAC"]
@@ -3920,6 +3926,7 @@ export const CameraMode = {
     AUTO: 0,
     CAMERA1: 1,
     CAMERA2: 2,
+    CAMERA_EXTERNAL_USB: 3,
 }
 
 export const CaptureMode = {
@@ -4040,6 +4047,13 @@ export const eRFID_DataFile_Type = {
     DFT_POST_CA_CHECK_PK: 714,
     DFT_POST_CA_CHECK_SK: 715,
     DFT_ID_DG22: 122,
+}
+
+export const NFCPollingOption = {
+    ISO14443: 1,
+    ISO15693: 2,
+    ISO18092: 4,
+    PACE: 8,
 }
 
 export const eVisualFieldType = {
@@ -5016,6 +5030,7 @@ export const Enum = {
    eCheckResult,
    eRFID_TerminalType,
    eRFID_DataFile_Type,
+   NFCPollingOption,
    eVisualFieldType,
    DocReaderOrientation,
    LCID,

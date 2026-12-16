@@ -14,6 +14,6 @@ Pod::Spec.new do |s|
   s.source       = { :http => 'file:' + __dir__ }
   s.ios.deployment_target = '16.0'
   s.source_files  = "ios/*.{swift,m}"
-  s.dependency 'DocumentReaderStage', '9.12.7580'
+  s.dependency 'DocumentReaderStage', '9.12.7588'
   s.dependency 'React'
 end
